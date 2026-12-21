@@ -8,6 +8,6 @@ it('renders navigation links', () => {
       <NavBar />
     </MemoryRouter>,
   );
-  expect(screen.getByRole('link', { name: /about/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /characters/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
 });
