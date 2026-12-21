@@ -1,7 +1,9 @@
-import { useSearchParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useSearchParams } from 'react-router-dom';
+import { CharacterCard } from '../components/CharacterCard';
 import { SearchInput } from '../components/SearchInput';
 import { useCharacters } from '../hooks/useCharacters';
-import { CharacterCard } from '../components/CharacterCard';
+import { usePagination } from '../hooks/usePagination';
 
 export const CharactersPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -9,34 +11,48 @@ export const CharactersPage = () => {
   const pageNumber = Number(searchParams.get('page')) || 1;
 
   const { data, isLoading, error } = useCharacters(pageNumber, searchQuery);
+  const { handleNextPage, handlePrevPage } = usePagination(pageNumber);
 
-  const handleNextPage = () => {
-    setSearchParams((prev: URLSearchParams) => {
-      prev.set('page', String(pageNumber + 1));
-      return prev;
-    });
-  };
-  const handlePrevPage = () => {
-    setSearchParams((prev: URLSearchParams) => {
-      prev.set('page', String(Math.max(1, pageNumber - 1)));
-      return prev;
-    });
-  };
+  useEffect(() => {
+    if (!searchParams.get('page')) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('page', '1');
+          return next;
+        },
+        { replace: true },
+      );
+    }
+  }, [searchParams, setSearchParams]);
 
   return (
-    <div>
-      <SearchInput />
-      {isLoading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
-      {data &&
-        data.results.map((c) => <CharacterCard key={c.id} character={c} page={pageNumber} />)}
-
-      <button onClick={handlePrevPage} disabled={pageNumber <= 1}>
-        Previous
-      </button>
-      <button onClick={handleNextPage} disabled={!data?.info?.next}>
-        Next
-      </button>
+    <div className="page-container master-detail">
+      <div className="list-column">
+        <SearchInput />
+        {isLoading && <p>Loading...</p>}
+        {error && <p>{error}</p>}
+        {!isLoading && data && (
+          <>
+            <div className="cards-grid">
+              {data.results.map((c) => (
+                <CharacterCard key={c.id} character={c} />
+              ))}
+            </div>
+            <div className="pagination">
+              <button onClick={handlePrevPage} disabled={pageNumber <= 1}>
+                Previous
+              </button>
+              <button onClick={handleNextPage} disabled={!data.info.next}>
+                Next
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+      <div className="detail-column">
+        <Outlet />
+      </div>
     </div>
   );
 };

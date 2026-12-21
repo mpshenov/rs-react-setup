@@ -3,6 +3,8 @@ import { RootLayout } from './layouts/RootLayout';
 import { AboutPage } from './pages/AboutPage';
 import { CharactersPage } from './pages/CharactersPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { CharacterDetails } from './components/CharacterDetails';
+import './App.css';
 
 export const App = () => (
   <BrowserRouter>
@@ -10,7 +12,9 @@ export const App = () => (
       <Route element={<RootLayout />}>
         <Route path="/" element={<Navigate to="/characters?page=1" replace />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/characters" element={<CharactersPage />} />
+        <Route path="/characters" element={<CharactersPage />}>
+          <Route path=":id" element={<CharacterDetails />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
