@@ -8,7 +8,9 @@ export interface Info {
 export interface Character {
   id: number;
   name: string;
-  status: 'Alive' | 'Dead';
+  status: string;
+  species: string;
+  image: string;
 }
 
 export interface CharacterResponse {
