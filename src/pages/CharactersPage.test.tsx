@@ -42,6 +42,6 @@ describe('CharactersPage', () => {
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText(/not found/u)).toBeTruthy();
+    expect(await screen.findByText(/not found/iu)).toBeTruthy();
   });
 });
