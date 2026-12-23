@@ -24,5 +24,12 @@
 Решение: кастомная HttpError с полем status; 404 поиска → «Not found», остальные → сообщение ошибки.
 Обоснование: Rick & Morty API возвращает 404 при пустом результате поиска; нужно отличать «ничего не найдено» от ошибки сервера.
 
-5. Деплой — пока не решено, запишем позже.
-6. E2E scope — пока не решено, запишем позже.
+5. Деплой
+
+Решение: Netlify (https://mpshenov-task2-routing.netlify.app), SPA fallback через public/_redirects (/* → /index.html 200).
+Обоснование: Netlify деплоит статику без доступа к приватному репо; _redirects обеспечивает прямые заходы на nested URL (/characters/5) и перезагрузку без 404 от хостинга.
+
+6. E2E scope
+
+Решение: Playwright specs в e2e/ против production build (pnpm build && pnpm preview): 404 + ссылка назад, поиск + сброс page=1, пагинация (Next → page=2), open/close detail view.
+Обоснование: покрывают ключевые user journeys из Feature 9; запуск против build соответствует тому, как приложение оценивается; page-object не вводили — сценариев мало, inline-локаторы читаемее.
