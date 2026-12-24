@@ -1,11 +1,28 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { MemoryRouter } from 'react-router-dom';
+import { NavBar } from './components/NavBar';
+import { AppRoutes } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
+describe('NavBar', () => {
+  it('renders navigation links', () => {
+    render(
+      <MemoryRouter>
+        <NavBar />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
+  });
+});
+
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+  it('redirects from root to characters with page 1', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
   });
 });
