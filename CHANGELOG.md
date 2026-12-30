@@ -56,9 +56,10 @@
 - `src/App.test.tsx` — smoke test fixed (regex `/mini shop/iu`).
 - Deploy — Netlify: https://state-management-mpshenov.netlify.app
 - PR — into `state-management`.
-
-### Pending (if time)
-
-- Unit tests (Vitest + RTL) for stores/context/components, coverage ≥80%.
-- E2E (Playwright): add to cart, change quantity, cart persists across navigation, theme toggle.
-- CartFlyout (sticky flyout) — cart summary currently on CartPage + count in Layout.
+- `src/api/products.test.ts` — fetchProducts/fetchProductById (успех, HTTP-ошибка, network-ошибка).
+- `src/store/useCartStore.test.ts` — add (increment quantity), remove, changeQuantity (<=0 удаляет), clearCart, selectTotal, selectCount.
+- `src/store/useProductsStore.test.ts` — fetch success/error, идемпотентность.
+- `src/context/ThemeContext.test.tsx` — default light, toggle, dataset.theme, throw без провайдера.
+- `src/components/ThemeToggle.test.tsx`, `ProductCard.test.tsx` — рендер, клики, add to cart.
+- `src/pages/CartPage.test.tsx`, `ProductDetailsPage.test.tsx`, `ProductListPage.test.tsx` — рендер, +/-/remove/clear, not found, loading.
+- Unit tests: 23 tests, 8 files, coverage ≥80% (statements 83.48%).
