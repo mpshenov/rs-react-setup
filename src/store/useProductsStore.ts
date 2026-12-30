@@ -1,13 +1,6 @@
 import { create } from 'zustand';
 import { fetchProducts } from '../api/products';
-import type { Product } from '../types/types';
-
-type ProductsState = {
-  products: Product[];
-  status: 'idle' | 'loading' | 'success' | 'error';
-  error: string | null;
-  fetchProducts: () => Promise<void>;
-};
+import type { ProductsState } from '../types/types';
 
 export const useProductsStore = create<ProductsState>()((set, get) => ({
   products: [],
