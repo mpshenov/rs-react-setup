@@ -27,3 +27,10 @@ export type CartState = {
   changeQuantity: (id: number, quantity: number) => void;
   clearCart: () => void;
 };
+
+export type ProductsState = {
+  products: Product[];
+  status: 'idle' | 'loading' | 'success' | 'error';
+  error: string | null;
+  fetchProducts: () => Promise<void>;
+};
